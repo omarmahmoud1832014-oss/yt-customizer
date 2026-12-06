@@ -1,0 +1,31 @@
+:root {
+  --bg: #ffffff; --fg: #1b1b1f; --muted: #5f6368; --card: #f4f5f7; --border: #d7d9de;
+  --accent: #2563eb; --danger: #c62828; --ok: #1b873f;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #17181c; --fg: #ececf0; --muted: #a0a4ad; --card: #202228; --border: #34363e;
+          --accent: #6ea0ff; --danger: #ff7b72; --ok: #4ac26b; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.45 system-ui, "Segoe UI", Roboto, sans-serif; }
+h1 { font-size: 18px; margin: 0 0 4px; }
+h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 22px 0 8px; }
+.row { display: flex; align-items: center; gap: 12px; padding: 10px 12px; background: var(--card);
+       border: 1px solid var(--border); border-radius: 8px; margin-bottom: 6px; cursor: pointer; }
+.row .text { flex: 1; min-width: 0; }
+.row .label { font-weight: 600; }
+.row .hint { color: var(--muted); font-size: 12px; }
+select, input[type=color], button, input[type=file] { font: inherit; color: inherit; }
+select, button { background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 5px 9px; cursor: pointer; }
+button.danger { color: var(--danger); border-color: var(--danger); }
+input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--accent); }
+input[type=color] { width: 40px; height: 28px; padding: 0; border: 1px solid var(--border); border-radius: 6px; background: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.status { min-height: 20px; margin-top: 10px; color: var(--muted); }
+.status.error { color: var(--danger); }
+.status.ok { color: var(--ok); }
+.pill { display: inline-block; padding: 1px 8px; border-radius: 99px; font-size: 12px; border: 1px solid var(--border); }
+.pill.ok { color: var(--ok); border-color: var(--ok); }
+.pill.bad { color: var(--danger); border-color: var(--danger); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }

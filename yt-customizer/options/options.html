@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>YT Customizer — Settings</title>
+  <link rel="stylesheet" href="../ui/ui.css">
+  <style>main { max-width: 640px; margin: 0 auto; padding: 24px 16px 60px; } .logo-preview { max-height: 32px; max-width: 120px; }</style>
+</head>
+<body>
+  <main>
+    <h1>YT Customizer</h1>
+    <p class="hint" style="color:var(--muted)">Changes apply instantly on open YouTube tabs. Everything is stored locally in your browser.</p>
+    <div id="groups"></div>
+    <h2>Backup</h2>
+    <div class="actions">
+      <button id="export" type="button">Export settings</button>
+      <button id="import" type="button">Import settings…</button>
+      <button id="reset" type="button" class="danger">Reset to defaults</button>
+      <input id="importFile" type="file" accept="application/json,.json" hidden>
+    </div>
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+  </main>
+  <script src="../shared/settings.js"></script>
+  <script src="../ui/render.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

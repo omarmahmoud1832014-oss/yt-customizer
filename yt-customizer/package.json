@@ -1,0 +1,11 @@
+{
+  "name": "yt-customizer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local-first YouTube customization extension (Manifest V3, no build step).",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "package": "zip -r yt-customizer.zip manifest.json background.js shared content ui popup options icons -x '*.DS_Store'"
+  },
+  "engines": { "node": ">=18" }
+}

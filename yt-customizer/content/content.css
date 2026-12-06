@@ -1,0 +1,67 @@
+/* All rules are gated on data-ytx-* attributes set by the content modules. */
+
+/* ---- Declutter ---- */
+html[data-ytx-hide-shorts] ytd-rich-shelf-renderer[is-shorts],
+html[data-ytx-hide-shorts] ytd-reel-shelf-renderer,
+html[data-ytx-hide-shorts] grid-shelf-view-model:has(a[href^="/shorts/"]),
+html[data-ytx-hide-shorts] ytd-guide-entry-renderer:has(a[href^="/shorts"]),
+html[data-ytx-hide-shorts] ytd-mini-guide-entry-renderer:has(a[href^="/shorts"]),
+html[data-ytx-hide-shorts] ytd-rich-item-renderer:has(a[href^="/shorts/"]),
+html[data-ytx-hide-shorts] ytd-video-renderer:has(a[href^="/shorts/"]),
+html[data-ytx-hide-shorts] ytd-grid-video-renderer:has(a[href^="/shorts/"]),
+html[data-ytx-hide-comments] ytd-comments#comments,
+html[data-ytx-hide-related] ytd-watch-flexy #related,
+html[data-ytx-hide-end-cards] .ytp-ce-element,
+html[data-ytx-hide-end-cards] .ytp-cards-teaser,
+html[data-ytx-hide-end-cards] .ytp-endscreen-content,
+html[data-ytx-hide-chips] ytd-feed-filter-chip-bar-renderer,
+html[data-ytx-hide-home-feed] ytd-browse[page-subtype="home"] ytd-rich-grid-renderer {
+  display: none !important;
+}
+
+/* ---- Appearance ---- */
+html[data-ytx-accent] .ytp-play-progress,
+html[data-ytx-accent] .ytp-swatch-background-color,
+html[data-ytx-accent] #progress.ytd-thumbnail-overlay-resume-playback-renderer {
+  background: var(--ytx-accent) !important;
+}
+
+html[data-ytx-square-thumbs] ytd-thumbnail,
+html[data-ytx-square-thumbs] ytd-thumbnail a.yt-simple-endpoint,
+html[data-ytx-square-thumbs] ytd-playlist-thumbnail,
+html[data-ytx-square-thumbs] yt-thumbnail-view-model,
+html[data-ytx-square-thumbs] yt-thumbnail-view-model .yt-core-image,
+html[data-ytx-square-thumbs] ytd-thumbnail img {
+  border-radius: 0 !important;
+}
+
+html[data-ytx-cols] ytd-rich-grid-renderer {
+  --ytd-rich-grid-items-per-row: var(--ytx-cols) !important;
+}
+
+html[data-ytx-logo] ytd-topbar-logo-renderer #logo-icon { display: none !important; }
+html[data-ytx-logo] ytd-topbar-logo-renderer a#logo::before {
+  content: "";
+  display: block;
+  width: 96px;
+  height: 24px;
+  background: var(--ytx-logo) left center / contain no-repeat;
+}
+
+/* ---- Shortcut toast ---- */
+#ytx-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 12%;
+  transform: translateX(-50%);
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.78);
+  color: #fff;
+  font: 600 18px/1.2 Roboto, Arial, sans-serif;
+  z-index: 2147483000;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+#ytx-toast[data-show] { opacity: 1; }

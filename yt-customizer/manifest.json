@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "YT Customizer",
+  "version": "0.1.0",
+  "description": "Local-first YouTube customization: declutter, appearance, playback speed and shortcuts.",
+  "minimum_chrome_version": "105",
+  "permissions": ["storage"],
+  "host_permissions": ["https://www.youtube.com/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "run_at": "document_start",
+      "css": ["content/content.css"],
+      "js": [
+        "shared/settings.js",
+        "content/core.js",
+        "content/modules/declutter.js",
+        "content/modules/appearance.js",
+        "content/modules/playback.js",
+        "content/modules/shortcuts.js",
+        "content/modules/health.js",
+        "content/boot.js"
+      ]
+    }
+  ],
+  "action": { "default_popup": "popup/popup.html", "default_title": "YT Customizer" },
+  "options_ui": { "page": "options/options.html", "open_in_tab": true },
+  "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+}
